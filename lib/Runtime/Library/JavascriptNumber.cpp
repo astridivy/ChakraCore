@@ -99,9 +99,8 @@ namespace Js
         // - This avoids extra GC.
         //
 
-        int nValue      = (int) value;
-        double dblCheck = (double) nValue;
-        if ((dblCheck == value) && (!TaggedInt::IsOverflow(nValue)))
+        int32 nValue;
+        if (TryGetInt32Value<true>(value, &nValue) && !TaggedInt::IsOverflow(nValue))
         {
             return TaggedInt::ToVarUnchecked(nValue);
         }
@@ -117,6 +116,11 @@ namespace Js
         if(value <= 0)
         {
             return *isInt32 = TryGetInt32Value(value, int32Value);
+        }
+
+        if(!(value <= 4294967295.0))
+        {
+            return false;
         }
 
         const uint32 i = static_cast<uint32>(value);

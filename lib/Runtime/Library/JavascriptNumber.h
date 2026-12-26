@@ -69,6 +69,12 @@ namespace Js
         {
             Assert(int32Value);
 
+            // Converting an out-of-range double is undefined, so the range comes first.
+            if (!(value >= -2147483648.0 && value <= 2147483647.0))
+            {
+                return false;
+            }
+
             const int32 i = static_cast<int32>(value);
             if (static_cast<double>(i) != value || (!acceptNegZero && IsNegZero(value)))
             {
